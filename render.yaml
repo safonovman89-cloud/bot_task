@@ -1,0 +1,68 @@
+services:
+  - type: worker
+    name: telegram-seatable-bot
+    runtime: python
+    plan: starter
+    region: frankfurt
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    maxShutdownDelaySeconds: 60
+    disk:
+      name: bot-state
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: SEATABLE_API_TOKEN
+        sync: false
+      - key: SEATABLE_SERVER_URL
+        value: https://cloud.seatable.io
+      - key: SEATABLE_TABLE_NAME
+        value: Tasks
+      - key: SEATABLE_REQUEST_NUMBER_COLUMN
+        value: Name
+      - key: SEATABLE_TASK_COLUMN
+        value: Task
+      - key: REQUEST_NUMBER_PREFIX
+        value: REQ
+      - key: SEATABLE_DUE_DATE_COLUMN
+        value: Due date
+      - key: SEATABLE_FILE_COLUMN
+        value: File
+      - key: SEATABLE_TELEGRAM_USER_COLUMN
+        value: user
+      - key: SEATABLE_CREATED_AT_COLUMN
+        value: ""
+      - key: SEATABLE_SOURCE_COLUMN
+        value: ""
+      - key: SEATABLE_STATUS_COLUMN
+        value: ""
+      - key: SEATABLE_DEFAULT_STATUS
+        value: ""
+      - key: SEATABLE_APPLY_DEFAULT
+        value: "true"
+      - key: SEATABLE_EXTRA_FIELDS
+        value: "{}"
+      - key: ALLOWED_TELEGRAM_USER_IDS
+        value: ""
+      - key: ADMIN_TELEGRAM_USER_IDS
+        sync: false
+      - key: APPROVED_USERS_FILE
+        value: /var/data/approved_users.json
+      - key: ADD_TASK_FROM_ANY_TEXT
+        value: "true"
+      - key: REMINDER_ENABLED
+        value: "true"
+      - key: REMINDER_DAYS_BEFORE
+        value: "1"
+      - key: REMINDER_TIME
+        value: "09:00"
+      - key: TIMEZONE
+        value: Asia/Yekaterinburg
+      - key: REMINDERS_FILE
+        value: /var/data/task_reminders.json
+      - key: TASK_LIST_LIMIT
+        value: "10"
+      - key: TASK_DONE_STATUSES
+        value: done,completed,complete,готово,завершено
