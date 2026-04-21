@@ -6,7 +6,6 @@ services:
     region: frankfurt
     buildCommand: pip install -r requirements.txt
     startCommand: python bot.py
-    maxShutdownDelaySeconds: 60
     disk:
       name: bot-state
       mountPath: /var/data
